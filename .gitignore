@@ -1,0 +1,19 @@
+# secrets
+.env
+.streamlit/secrets.toml
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# editor and system
+.vscode/
+.history/
+.DS_Store
+Thumbs.db
+*.log
+
+PLAN.md
