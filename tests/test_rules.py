@@ -26,3 +26,9 @@ def test_decision(case):
 
 def test_missing_value_is_referred():
     assert evaluate_application({}, 100000, 12)["decision"] == "Refer"
+
+
+def test_unrecognised_transaction_is_referred():
+    facts = {"slip_net": 80000, "bank_salary": 80000, "existing_emi": 0,
+             "avg_balance": 60000, "bounces": 0, "unrecognised": 1}
+    assert evaluate_application(facts, 100000, 12)["decision"] == "Refer"

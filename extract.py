@@ -9,6 +9,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+# Transaction wording the reader understands. Anything else goes to the officer.
+KNOWN = ("OPENING BALANCE", "SALARY", "EMI", "RETURN", "RENT", "UPI PAYMENT", "ECS DEBIT")
+
 
 def table_rows(pdf_file):
     """Return (page_number, row) for every table row in the PDF."""
@@ -39,12 +42,15 @@ def read_statement(pdf_file):
     salary = [(n, r) for n, r in rows if "SALARY" in r[1]]
     emi = [(n, r) for n, r in rows if "EMI" in r[1]]
     bounces = [(n, r) for n, r in rows if "RETURN" in r[1]]
+    unknown = [(n, r) for n, r in rows if not any(word in r[1] for word in KNOWN)]
     return {
+        "unrecognised": len(unknown),
         "bank_salary": round(sum(number(r[3]) for _, r in salary) / months) if salary else None,
         "existing_emi": round(sum(number(r[2]) for _, r in emi) / months),
         "avg_balance": round(sum(balances) / len(balances)),
         "bounces": len(bounces),
-        "evidence": [f"Page {n}: {r[0]} {r[1]} {r[2] or r[3]}" for n, r in salary + emi + bounces],
+        "evidence": [f"Page {n}: {r[0]} {r[1]} {r[2] or r[3]}" for n, r in salary + emi + bounces]
+        + [f"UNRECOGNISED, page {n}: {r[0]} {r[1]} {r[2] or r[3]}" for n, r in unknown],
     }
 
 
