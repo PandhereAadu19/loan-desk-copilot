@@ -1,0 +1,12 @@
+[theme]
+primaryColor = "#2563eb"
+
+[theme.light]
+backgroundColor = "#f6f8fc"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#0f172a"
+
+[theme.dark]
+backgroundColor = "#0f172a"
+secondaryBackgroundColor = "#1e293b"
+textColor = "#e2e8f0"
